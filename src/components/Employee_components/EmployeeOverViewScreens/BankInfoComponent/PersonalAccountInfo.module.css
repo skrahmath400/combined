@@ -62,21 +62,35 @@ color:#000000;
 .icons {
   display: flex;
   align-items: center;
-  gap: 2px;
+  gap: 15px;
+}
+
+.viewButton {
+  background: none;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.1s ease;
+}
+
+.viewButton:hover {
+  opacity: 0.8;
+}
+
+.viewButton:active {
+  transform: scale(0.9);
 }
 
 .pdfImage {
   width: 22px;
   height: 22px;
   cursor: pointer;
-  transition: transform 0.2s ease;
 }
 
 .downloadImage {
-  width: 18px;  /* smaller width */
-  height: 18px; /* smaller height */
-}
-
-.iconImage:hover {
-  transform: scale(1.1);
+  width: 20px;
+  height: 20px;
 }

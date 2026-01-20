@@ -3,11 +3,15 @@ import EmployeeBasicInfoContainer from "../../../../containers/Employee_containe
 import RightInformation from "../EmployeeRightInformation/EmployeeRightInformation";
 
 
+import { useParams } from "react-router-dom";
+
+
 const EmployeModule = () => {
+    const { employeeId } = useParams();
     return (
         <div className={Styles.container}>
             <EmployeeBasicInfoContainer />
-            <RightInformation />
+            <RightInformation employeeId={employeeId} />
         </div>
     );
 }

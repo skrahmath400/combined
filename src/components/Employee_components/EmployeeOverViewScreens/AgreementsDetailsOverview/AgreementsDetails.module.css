@@ -15,7 +15,8 @@
 
 /* GAP BETWEEN AGREEMENTS & CHEQUE DETAILS */
 .chequeHeader {
-  margin-top: 32px; /* Adjust gap as needed */
+  margin-top: 32px;
+  /* Adjust gap as needed */
 }
 
 .title {
@@ -70,7 +71,26 @@
 .icons {
   display: flex;
   align-items: center;
-  gap: 6px;
+  gap: 15px;
+}
+
+.viewButton {
+  background: none;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.1s ease;
+}
+
+.viewButton:hover {
+  opacity: 0.8;
+}
+
+.viewButton:active {
+  transform: scale(0.9);
 }
 
 .pdfImage {
@@ -80,7 +100,6 @@
 }
 
 .downloadImage {
-  width: 18px;
-  height: 18px;
-  cursor: pointer;
+  width: 20px;
+  height: 20px;
 }

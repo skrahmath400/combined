@@ -2,9 +2,17 @@ import React from "react";
 import styles from "./PersonalAccountInfo.module.css";
 import dividerline from "../../../../assets/Employee_asserts/Family/dividerline.svg";
 import pdficon from "../../../../assets/Employee_asserts/EmployeeQu/pdf_icon.svg";
-import downloadicon from "../../../../assets/Employee_asserts/EmployeeQu/downloadblueicon.svg";
+import view_icon from "../../../../assets/Employee_asserts/EmployeeQu/view_icon.svg";
 
 const PersonalAccountInfo = ({ data = {} }) => {
+  const handleView = () => {
+    if (data.documentUrl) {
+      window.open(data.documentUrl, "_blank");
+    } else {
+      alert("Document URL not available");
+    }
+  };
+
   return (
     <div className={styles.personalAccountContainer}>
       <div className={styles.headerRow}>
@@ -42,7 +50,9 @@ const PersonalAccountInfo = ({ data = {} }) => {
           <p className={styles.label}>Bank Statement / Cheque</p>
           <div className={styles.icons}>
             <img src={pdficon} alt="PDF" className={styles.pdfImage} />
-            <img src={downloadicon} alt="Download" className={styles.downloadImage} />
+            <button className={styles.viewButton} onClick={handleView} title="View Document">
+              <img src={view_icon} alt="View" className={styles.downloadImage} />
+            </button>
           </div>
         </div>
       </div>

@@ -6,7 +6,7 @@ import CurrentcampusInfo from "./CurrentcampusInfo";
 import endline from "../../../../assets/Employee_asserts/RightSideInformation Icons/endline.svg";
 
 
-const RightInformation = () => {
+const RightInformation = ({ employeeId }) => {
   const [expanded, setExpanded] = useState(null);
 
   const handleChange = (panel) => (event, isExpanded) => {
@@ -19,18 +19,20 @@ const RightInformation = () => {
         <EmployeeRightInformationHeader />
 
         <PreviousEmployeeInfo
+          employeeId={employeeId}
           expanded={expanded === "previous"}
           onChange={handleChange("previous")}
         />
 
         <CurrentcampusInfo
+          employeeId={employeeId}
           expanded={expanded === "current"}
           onChange={handleChange("current")}
         />
-               <img src={endline} alt="Example" />
+        <img src={endline} alt="Example" />
 
       </div>
-      
+
     </div>
   );
 };

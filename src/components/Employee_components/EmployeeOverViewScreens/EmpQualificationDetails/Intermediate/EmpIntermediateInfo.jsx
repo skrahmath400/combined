@@ -1,7 +1,15 @@
 import styles from "./EmpIntermediateInfo.module.css";
-import certificate_download_icon from "../../../../../assets/Employee_asserts/EmployeeQu/certificate_download_icon.svg";
+import view_icon from "../../../../../assets/Employee_asserts/EmployeeQu/view_icon.svg";
 import pdf_icon from "../../../../../assets/Employee_asserts/EmployeeQu/pdf_icon.svg"
 const EmpIntermediateInfo = ({ qualification = {} }) => {
+  const handleView = () => {
+    if (qualification.certificateUrl) {
+      window.open(qualification.certificateUrl, "_blank");
+    } else {
+      alert("Certificate URL not available");
+    }
+  };
+
   return (
     <div className={styles.empIntermediateInfoNavContent}>
       <div className={styles.bachelorsYear_Spec}>
@@ -33,12 +41,9 @@ const EmpIntermediateInfo = ({ qualification = {} }) => {
             <figure>
               <img src={pdf_icon} alt="pdf_icon" />
             </figure>
-            <figure>
-              <img
-                src={certificate_download_icon}
-                alt="certificate_download_icon"
-              />
-            </figure>
+            <button className={styles.viewButton} onClick={handleView} title="View Certificate">
+              <img src={view_icon} alt="view_icon" />
+            </button>
           </div>
         </div>
       </div>

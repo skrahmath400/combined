@@ -4,7 +4,6 @@ import {
   AccordionSummary,
   AccordionDetails,
   Typography,
-  Button,
   Chip,
   Tooltip,
 } from "@mui/material";
@@ -16,13 +15,17 @@ import mailIcon from "../../../../assets/Employee_asserts/RightSideInformation I
 import cicleIcon from "../../../../assets/Employee_asserts/RightSideInformation Icons/circle icon.svg";
 import callIconOutLine from "../../../../assets/Employee_asserts/RightSideInformation Icons/callIconOutLine.svg";
 import mailIconOutline from "../../../../assets/Employee_asserts/RightSideInformation Icons/MailIconOutLine.svg";
+import { usePreviousEmployeeInfo } from "../../../../queries/Employee_queries/OverViewsScreens/PreviousEmployeeInfo";
 
-const PreviousEmployeeInfo = ({ expanded, onChange }) => {
- 
+const PreviousEmployeeInfo = ({ employeeId, expanded, onChange }) => {
+  const { data: previousEmployers = [], isLoading } = usePreviousEmployeeInfo(employeeId);
+
   const phoneNumber = "1234567890";
   const email = "suresh@gmail.com";
+
+  if (isLoading) return null;
+
   return (
- 
     <Accordion
       expanded={expanded}
       onChange={onChange}
@@ -53,7 +56,6 @@ const PreviousEmployeeInfo = ({ expanded, onChange }) => {
           backdropFilter: "blur(9.1px)",
           margin: "0px",
         },
- 
       }}
     >
       <AccordionSummary
@@ -61,7 +63,7 @@ const PreviousEmployeeInfo = ({ expanded, onChange }) => {
         aria-controls="driver-content"
         id="driver-content"
         sx={{
-          "& .MuiAccordionSummary-content": { margin: "0px !important", alignItems: "center", },
+          "& .MuiAccordionSummary-content": { margin: "0px !important", alignItems: "center" },
           "&.Mui-expanded .MuiAccordionSummary-content": {
             margin: "0px !important",
           },
@@ -76,9 +78,9 @@ const PreviousEmployeeInfo = ({ expanded, onChange }) => {
               </p>
             </div>
             <div className={styles.header_right}>
-              {!expanded && (
+              {!expanded && previousEmployers.length > 0 && (
                 <Chip
-                  label="BrownStone corporation Limited"
+                  label={previousEmployers[0].companyName}
                   size="small"
                   sx={{
                     marginLeft: 1,
@@ -86,8 +88,8 @@ const PreviousEmployeeInfo = ({ expanded, onChange }) => {
                     color: "#3425FF",
                     border: "1px solid #3425FF",
                     fontSize: "0.75rem",
-                    height: "28px", // <-- Key change: increased height
-                    borderRadius: "16px", // <-- Key change: ensure pill shape
+                    height: "28px",
+                    borderRadius: "16px",
                     "& .MuiChip-label": {
                       paddingLeft: "8px",
                       paddingRight: "8px",
@@ -100,174 +102,158 @@ const PreviousEmployeeInfo = ({ expanded, onChange }) => {
         </Typography>
       </AccordionSummary>
       <AccordionDetails>
-        <Typography>
- 
-          <div className={styles.employeeInfoContent}>
-            <div>
-              <p className={styles.employeelabel}>Employer Name</p>
-              <p className={styles.employeedetails}>Brown Stone Corporation Limited</p>
-            </div>
-            <div>
-              <p className={styles.employeelabel}>Location</p>
-              <p className={styles.employeedetails}>Hyderabad</p>
-            </div>
- 
-            <div className={styles.employeeInfo}>
-              <div className={styles.item}>
-                <p className={styles.employeelabel}>Designation</p>
-                <p className={styles.employeedetails}>IT</p>
-              </div>
-              <div className={`${styles.item} ${styles.alignRight}`}>
-                <p className={styles.employeelabel}>Role</p>
-                <p className={styles.employeedetails}>Software Trainee</p>
-              </div>
-              <div className={styles.item}>
-                <p className={styles.employeelabel}>CTC</p>
-                <p className={styles.employeedetails}>XXX</p>
-              </div>
-              <div className={`${styles.item} ${styles.alignRight}`}>
-                <p className={styles.employeelabel}>From</p>
-                <p className={styles.employeedetails}>10 Jan 2016</p>
-              </div>
-              <div className={styles.item}>
-                <p className={styles.employeelabel}>To</p>
-                <p className={styles.employeedetails}>16 Apr 2020</p>
-              </div>
-              <div className={`${styles.item} ${styles.alignRight}`}>
-                <p className={styles.employeelabel}>Leaving Reason</p>
-                <p className={styles.employeedetails}>Due to Medical</p>
-              </div>
-              <div className={styles.item}>
-                <p className={styles.employeelabel}>Nature Of Duty</p>
-                <p className={styles.employeedetails}>Full Time Employee</p>
-              </div>
-            </div>
- 
-            <hr className={styles.divider} />
- 
-            <div className={styles.campusInfoConatiner}>
-              <div className={styles.addressContainer}>
-                <div className={styles.lefticon}>
-                  <img src={cicleIcon} alt="Office Icon" />
+        <Typography component="div">
+          {previousEmployers.length > 0 ? (
+            (() => {
+              // Sort by toDate descending to get the latest company
+              const latestEmployer = [...previousEmployers].sort((a, b) => {
+                const dateA = new Date(a.toDate || 0);
+                const dateB = new Date(b.toDate || 0);
+                return dateB - dateA;
+              })[0];
+
+              return (
+                <div className={styles.employeeInfoContent}>
+                  <div>
+                    <p className={styles.employeelabel}>Employer Name</p>
+                    <p className={styles.employeedetails}>{latestEmployer.companyName || "N/A"}</p>
+                  </div>
+                  <div>
+                    <p className={styles.employeelabel}>Location</p>
+                    <p className={styles.employeedetails}>{latestEmployer.companyAddress || "N/A"}</p>
+                  </div>
+
+                  <div className={styles.employeeInfo}>
+                    <div className={styles.item}>
+                      <p className={styles.employeelabel}>Designation</p>
+                      <p className={styles.employeedetails}>{latestEmployer.designation || "N/A"}</p>
+                    </div>
+                    <div className={`${styles.item} ${styles.alignRight}`}>
+                      <p className={styles.employeelabel}>Nature Of Duty</p>
+                      <p className={styles.employeedetails}>{latestEmployer.natureOfDuties || "N/A"}</p>
+                    </div>
+                    <div className={styles.item}>
+                      <p className={styles.employeelabel}>CTC</p>
+                      <p className={styles.employeedetails}>{latestEmployer.ctc || "N/A"}</p>
+                    </div>
+                    <div className={`${styles.item} ${styles.alignRight}`}>
+                      <p className={styles.employeelabel}>Gross Salary</p>
+                      <p className={styles.employeedetails}>{latestEmployer.grossSalaryPerMonth || "N/A"}</p>
+                    </div>
+                    <div className={styles.item}>
+                      <p className={styles.employeelabel}>From</p>
+                      <p className={styles.employeedetails}>{latestEmployer.fromDate || "N/A"}</p>
+                    </div>
+                    <div className={`${styles.item} ${styles.alignRight}`}>
+                      <p className={styles.employeelabel}>To</p>
+                      <p className={styles.employeedetails}>{latestEmployer.toDate || "N/A"}</p>
+                    </div>
+                    <div className={styles.item}>
+                      <p className={styles.employeelabel}>Leaving Reason</p>
+                      <p className={styles.employeedetails}>{latestEmployer.leavingReason || "N/A"}</p>
+                    </div>
+                  </div>
+
+                  <hr className={styles.divider} />
+
+                  <div className={styles.campusInfoConatiner}>
+                    <div className={styles.addressContainer}>
+                      <div className={styles.lefticon}>
+                        <img src={cicleIcon} alt="Office Icon" />
+                      </div>
+
+                      <div className={styles.addressDetails}>
+                        <p className={styles.addressTitle}>Address</p>
+                        <p className={styles.companyname}>{latestEmployer.companyName || "N/A"}</p>
+                        <p className={styles.fullAddress}>
+                          {latestEmployer.companyAddress || "N/A"}
+                        </p>
+                      </div>
+
+                      <div className={styles.rightIcons}>
+                        <Tooltip
+                          title={
+                            phoneNumber ? (
+                              <div style={{ display: "flex", alignItems: "center", gap: "6px" }}>
+                                <img src={callIconOutLine} alt="Phone" style={{ width: "14px", height: "14px" }} />
+                                <span>{phoneNumber}</span>
+                              </div>
+                            ) : ("No number available")
+                          }
+                          arrow
+                          placement="top"
+                          componentsProps={{
+                            tooltip: {
+                              sx: {
+                                backgroundColor: "#fff",
+                                color: "#3425FF",
+                                fontSize: "0.75rem",
+                                fontWeight: 500,
+                                padding: "6px 10px",
+                                borderRadius: "6px",
+                                border: "1px solid #3425FF",
+                                boxShadow: "0px 2px 8px rgba(0, 0, 0, 0.2)",
+                              },
+                            },
+                            arrow: {
+                              sx: {
+                                color: "#FFF",
+                                "&::before": { border: "1px solid #3425FF" },
+                              },
+                            },
+                          }}
+                        >
+                          <figure style={{ cursor: phoneNumber ? "pointer" : "default" }}>
+                            <img src={callIcon} alt="Call" />
+                          </figure>
+                        </Tooltip>
+
+                        <Tooltip
+                          title={
+                            email ? (
+                              <div style={{ display: "flex", alignItems: "center", gap: "6px" }}>
+                                <img src={mailIconOutline} alt="Email" style={{ width: "14px", height: "14px" }} />
+                                <span>{email}</span>
+                              </div>
+                            ) : ("No email available")
+                          }
+                          arrow
+                          placement="top"
+                          componentsProps={{
+                            tooltip: {
+                              sx: {
+                                backgroundColor: "#fff",
+                                color: "#3425FF",
+                                fontSize: "0.75rem",
+                                fontWeight: 500,
+                                padding: "6px 10px",
+                                borderRadius: "6px",
+                                border: "1px solid #3425FF",
+                                boxShadow: "0px 2px 8px rgba(0, 0, 0, 0.2)",
+                              },
+                            },
+                            arrow: {
+                              sx: { color: "#FFF", "&::before": { border: "1px solid #3425FF" } },
+                            },
+                          }}
+                        >
+                          <figure style={{ cursor: email ? "pointer" : "default" }}>
+                            <img src={mailIcon} alt="mail" />
+                          </figure>
+                        </Tooltip>
+                      </div>
+                    </div>
+                  </div>
                 </div>
- 
-                <div className={styles.addressDetails}>
-                  <p className={styles.addressTitle}>Address</p>
-                  <p className={styles.companyname}>Rank Guru Technologies</p>
-                  <p className={styles.fullAddress}>
-                    Infinity Towers, Plot No 2-91/31, Near N Convention Road, HITEC City, Hyderabad, Telangana 500081
-                  </p>
-                </div>
- 
-                <div className={styles.rightIcons}>
-                  <Tooltip
-                     title={
-                      phoneNumber ? (
-                        <div style={{ display: "flex", alignItems: "center", gap: "6px" }}>
-                          <img
-                            src={callIconOutLine}
-                            alt="Phone"
-                            style={{ width: "14px", height: "14px"}}
-                          />
-                          <span>{phoneNumber}</span>
-                        </div>
-                      ) : (
-                        "No number available"
-                      )
-                    }
-                    arrow
-                    placement="top"
-                    componentsProps={{
-                      tooltip: {
-                        sx: {
-                          backgroundColor: "#fff",
-                          color: "#3425FF",
-                          fontSize: "0.75rem",
-                          fontWeight: 500,
-                          padding: "6px 10px",
-                          borderRadius: "6px",
-                          border: "1px solid #3425FF",
-                          boxShadow: "0px 2px 8px rgba(0, 0, 0, 0.2)",
-                        },
-                      },
-                      arrow: {
-                        sx: {
-                          color: "#FFF", // arrow color same as tooltip background
-                          "&::before": {
-                            border: "1px solid #3425FF", // ✅ optional: add border around arrow
-                          },
-                        },
-                      },
-                    }}
-                  >
-                    <figure style={{ cursor: phoneNumber ? "pointer" : "default" }}>
-                      <img
-                        src={callIcon}
-                        alt="Call"
-                      // onClick={() => phoneNumber && window.open(`tel:${phoneNumber}`)}
-                      />
-                    </figure>
-                  </Tooltip>
- 
-                  <Tooltip
-                     title={
-                      phoneNumber ? (
-                        <div style={{ display: "flex", alignItems: "center", gap: "6px" }}>
-                          <img
-                            src={mailIconOutline}
-                            alt="Phone"
-                            style={{ width: "14px", height: "14px"}}
-                          />
-                          <span>{email}</span>
-                        </div>
-                      ) : (
-                        "No number available"
-                      )
-                    }
-                    arrow
-                    placement="top"
-                    componentsProps={{
-                      tooltip: {
-                        sx: {
-                          backgroundColor: "#fff",
-                          color: "#3425FF",
-                          fontSize: "0.75rem",
-                          fontWeight: 500,
-                          padding: "6px 10px",
-                          borderRadius: "6px",
-                          border: "1px solid #3425FF",
-                          boxShadow: "0px 2px 8px rgba(0, 0, 0, 0.2)",
-                        },
-                      },
-                      arrow: {
-                        sx: {
-                          color: "#FFF", // arrow color same as tooltip background
-                          "&::before": {
-                            border: "1px solid #3425FF", // ✅ optional: add border around arrow
-                          },
-                        },
-                      },
-                    }}
-                  >
-                    <figure style={{ cursor: phoneNumber ? "pointer" : "default" }}>
-                      <img
-                        src={mailIcon}
-                        alt="mail"
-                      // onClick={() => phoneNumber && window.open(`tel:${phoneNumber}`)}
-                      />
-                    </figure>
-                  </Tooltip>
-                </div>
-              </div>
-            </div>
-          </div>
- 
+              );
+            })()
+          ) : (
+            <p className={styles.employeedetails}>No Previous Employee Info Available</p>
+          )}
         </Typography>
       </AccordionDetails>
- 
     </Accordion>
- 
   );
 };
- 
+
 export default PreviousEmployeeInfo;

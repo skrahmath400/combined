@@ -15,10 +15,10 @@
 }
 
 .title {
- font-weight: 700;
-font-style: Bold;
-font-size: 16px;
-color: #1F1F1F;
+  font-weight: 700;
+  font-style: Bold;
+  font-size: 16px;
+  color: #1F1F1F;
 }
 
 /* .dividerImg {
@@ -41,15 +41,15 @@ color: #1F1F1F;
 }
 
 .label {
-font-weight: 600;
-font-size: 12px;
-color: #777777;
+  font-weight: 600;
+  font-size: 12px;
+  color: #777777;
 }
 
 .value {
   font-weight: 600;
-font-size: 14px;
-color:#000000;
+  font-size: 14px;
+  color: #000000;
 }
 
 .valueBold {
@@ -62,21 +62,35 @@ color:#000000;
 .icons {
   display: flex;
   align-items: center;
-  gap: 2px;
+  gap: 15px;
+}
+
+.viewButton {
+  background: none;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.1s ease;
+}
+
+.viewButton:hover {
+  opacity: 0.8;
+}
+
+.viewButton:active {
+  transform: scale(0.9);
 }
 
 .pdfImage {
   width: 22px;
   height: 22px;
   cursor: pointer;
-  transition: transform 0.2s ease;
 }
 
 .downloadImage {
-  width: 18px;  /* smaller width */
-  height: 18px; /* smaller height */
-}
-
-.iconImg:hover {
-  transform: scale(1.1);
+  width: 20px;
+  height: 20px;
 }

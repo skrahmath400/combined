@@ -3,7 +3,7 @@ import styles from "./AgreementsDetails.module.css";
 
 import dividerline from "../../../../assets/Employee_asserts/Family/dividerline.svg";
 import pdficon from "../../../../assets/Employee_asserts/EmployeeQu/pdf_icon.svg";
-import downloadicon from "../../../../assets/Employee_asserts/EmployeeQu/downloadblueicon.svg";
+import view_icon from "../../../../assets/Employee_asserts/EmployeeQu/view_icon.svg";
 
 import { useEmployeeAgreementDetails } from "../../../../queries/Employee_queries/OverViewsScreens/AgreementDetails";
 
@@ -79,7 +79,19 @@ const AgreementsDetails = ({ employeeId }) => {
                   <p className={styles.label}>Cheque Document File</p>
                   <div className={styles.icons}>
                     <img src={pdficon} alt="PDF" className={styles.pdfImage} />
-                    <img src={downloadicon} alt="Download" className={styles.downloadImage} />
+                    <button
+                      className={styles.viewButton}
+                      onClick={() => {
+                        if (cheque.chequeDocumentPath) {
+                          window.open(cheque.chequeDocumentPath, "_blank");
+                        } else {
+                          alert("Document path not available");
+                        }
+                      }}
+                      title="View Document"
+                    >
+                      <img src={view_icon} alt="View" className={styles.downloadImage} />
+                    </button>
                   </div>
                 </div>
               </div>

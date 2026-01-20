@@ -20,8 +20,9 @@ import mailIcon from "../../../../assets/Employee_asserts/RightSideInformation I
 import mailIconOutline from "../../../../assets/Employee_asserts/RightSideInformation Icons/MailIconOutLine.svg";
 import callIconOutLine from "../../../../assets/Employee_asserts/RightSideInformation Icons/callIconOutLine.svg";
 import profileIcon1 from "../../../../assets/Employee_asserts/Family/profile.svg";
+import { useCurrentCampusInfo } from "../../../../queries/Employee_queries/OverViewsScreens/CurrentCampusInfo";
 
- 
+
 const chipBlue = {
   marginLeft: 1,
   backgroundColor: "#E8E6FF",
@@ -35,7 +36,7 @@ const chipBlue = {
     paddingRight: "8px",
   },
 };
- 
+
 const chipOrange = {
   marginLeft: 1,
   backgroundColor: "#FFF5E6",
@@ -62,12 +63,18 @@ const chipGreen = {
     paddingRight: "8px",
   },
 };
- 
-const CurrentCampusinfo = ({ expanded, onChange }) => {
-  const phoneNumber = "1234567890";
-  const email = "suresh@gmail.com";
+
+
+const CurrentCampusinfo = ({ employeeId, expanded, onChange }) => {
+  const { data: campusInfo, isLoading, error } = useCurrentCampusInfo(employeeId);
+
+  if (isLoading) return null; // Or a loading spinner if preferred
+
+  const principal = campusInfo?.principalInfo || {};
+  const phoneNumber = principal.contactNo;
+  const email = principal.email;
+
   return (
- 
     <Accordion
       expanded={expanded}
       onChange={onChange}
@@ -98,7 +105,7 @@ const CurrentCampusinfo = ({ expanded, onChange }) => {
           backdropFilter: "blur(9.1px)",
           margin: "0px",
         },
- 
+
       }}
     >
       <AccordionSummary
@@ -123,89 +130,88 @@ const CurrentCampusinfo = ({ expanded, onChange }) => {
             <div className={styles.addressContainer}>
               <div className={styles.header_right}>
                 {!expanded && (
-                  <Chip label="Rank Guru Technologies Limited" size="small" sx={chipBlue} />
+                  <Chip label={campusInfo?.campusName || "N/A"} size="small" sx={chipBlue} />
                 )}
-                {!expanded && <Chip label="IT" size="small" sx={chipOrange} />}
+                {!expanded && <Chip label={campusInfo?.campusCode || "N/A"} size="small" sx={chipOrange} />}
               </div>
- 
+
               <div>
                 {!expanded && (
-                  <Chip label="Hyderabad" size="small" sx={chipGreen} />
+                  <Chip label={campusInfo?.campusType || "N/A"} size="small" sx={chipGreen} />
                 )}
               </div>
             </div>
- 
+
           </figure>
         </Typography>
       </AccordionSummary>
       <AccordionDetails>
-        <Typography>
- 
+        <Typography component="div">
+
           <div className={styles.employeeInfoContent}>
             <div>
               <p className={styles.employeelabel}>Campus Name</p>
-              <p className={styles.employeedetails}>RankGuru Technologies Limited</p>
+              <p className={styles.employeedetails}>{campusInfo?.campusName || "N/A"}</p>
             </div>
- 
+
             <div className={styles.employeeInfo}>
               <div className={styles.item}>
                 <p className={styles.employeelabel}>Campus Code</p>
-                <p className={styles.employeedetails}>Hyderabad</p>
+                <p className={styles.employeedetails}>{campusInfo?.campusCode || "N/A"}</p>
               </div>
               <div className={`${styles.item} ${styles.alignRight}`}>
                 <p className={styles.employeelabel}>Campus Type</p>
-                <p className={styles.employeedetails}>IT</p>
+                <p className={styles.employeedetails}>{campusInfo?.campusType || "N/A"}</p>
               </div>
               <div className={styles.item}>
-                <p className={styles.employeelabel}>Building</p>
-                <p className={styles.employeedetails}>Software Trainee</p>
+                <p className={styles.employeelabel}>Designation</p>
+                <p className={styles.employeedetails}>{campusInfo?.designationName || "N/A"}</p>
               </div>
               <div className={`${styles.item} ${styles.alignRight}`}>
                 <p className={styles.employeelabel}>Work Mode</p>
-                <p className={styles.employeedetails}>Full Time</p>
+                <p className={styles.employeedetails}>{campusInfo?.workMode || "N/A"}</p>
               </div>
               <div className={styles.item}>
                 <p className={styles.employeelabel}>Joining As</p>
-                <p className={styles.employeedetails}>Replacement</p>
+                <p className={styles.employeedetails}>{campusInfo?.joiningAs || "N/A"}</p>
               </div>
               <div className={`${styles.item} ${styles.alignRight}`}>
                 <p className={styles.employeelabel}>Replacement Employee</p>
-                <p className={styles.employeedetails}>Srinivasarao pande</p>
+                <p className={styles.employeedetails}>{campusInfo?.replacementEmployeeName || "N/A"}</p>
               </div>
             </div>
- 
+
             <hr className={styles.divider} />
- 
+
             <EmployeeDetailsCard
-              name="Venkateswarao Boppana"
-              emp_id="EMP ID: HYD 09817298"
+              name={principal.principalName || "N/A"}
+              emp_id=""
               profileIcon={profileIcon}
-              titleLable="Manager Name"
+              titleLable="Principal Name"
               leftDividerIcon={leftDividerIcon}
               rightDividerIcon={rightDividerIcon}
-              role="Vice President"
+              role={principal.designation || "N/A"}
               dividerColor="#3425ff"
-              phoneNumber="+91 9876543210"
-              email="venkat@example.com"
+              phoneNumber={principal.contactNo || "N/A"}
+              email={principal.email || "N/A"}
             />
- 
+
             <div className={styles.campusInfoConatiner}>
               <div className={styles.addressContainer1}>
                 <div className={styles.lefticon}>
-<img src={profileIcon1} alt="ProfileIcon" className={styles.profileIcon} />
- 
+                  <img src={profileIcon1} alt="ProfileIcon" className={styles.profileIcon} />
                 </div>
- 
+
                 <div className={styles.addressDetails}>
                   <p className={styles.addressTitle}>Campus Address</p>
-                  <p className={styles.companyname}>Rank Guru Technologies</p>
+                  <p className={styles.companyname}>{campusInfo?.campusName || "N/A"}</p>
                   <p className={styles.fullAddress}>
-                    Infinity Towers, Plot No 2-91/31, Near N Convention Road, HITEC City, Hyderabad, Telangana 500081
+                    {campusInfo?.campusName || "N/A"}
                   </p>
                 </div>
- 
+
                 <div className={styles.rightIcons}>
- 
+
                   <Tooltip
                     title={
                       phoneNumber ? (
@@ -254,20 +260,20 @@ const CurrentCampusinfo = ({ expanded, onChange }) => {
                       />
                     </figure>
                   </Tooltip>
- 
+
                   <Tooltip
                     title={
-                      phoneNumber ? (
+                      email ? (
                         <div style={{ display: "flex", alignItems: "center", gap: "6px" }}>
                           <img
                             src={mailIconOutline}
-                            alt="Phone"
+                            alt="Email"
                             style={{ width: "14px", height: "14px" }}
                           />
                           <span>{email}</span>
                         </div>
                       ) : (
-                        "No number available"
+                        "No email available"
                       )
                     }
                     arrow
@@ -295,11 +301,11 @@ const CurrentCampusinfo = ({ expanded, onChange }) => {
                       },
                     }}
                   >
-                    <figure style={{ cursor: phoneNumber ? "pointer" : "default" }}>
+                    <figure style={{ cursor: email ? "pointer" : "default" }}>
                       <img
                         src={mailIcon}
                         alt="mail"
-                      // onClick={() => phoneNumber && window.open(`tel:${phoneNumber}`)}
+                      // onClick={() => email && window.open(`mailto:${email}`)}
                       />
                     </figure>
                   </Tooltip>
@@ -307,13 +313,12 @@ const CurrentCampusinfo = ({ expanded, onChange }) => {
               </div>
             </div>
           </div>
- 
+
         </Typography>
       </AccordionDetails>
     </Accordion>
- 
+
   );
 };
- 
+
 export default CurrentCampusinfo;
- 
