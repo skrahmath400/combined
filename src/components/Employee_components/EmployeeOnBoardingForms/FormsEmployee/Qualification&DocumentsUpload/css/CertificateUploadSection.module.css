@@ -1,0 +1,226 @@
+/* --- Base Container Styles --- */
+.checkboxContainer {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.checkboxLabel {
+  font-size: 14px;
+  font-weight: 500;
+  color: #0D1B3F;
+  cursor: pointer;
+  user-select: none;
+}
+
+.certificateSection {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.uploadSection {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  border-radius: 8px;
+  border: 1px solid #C3C3C3;
+  background: #FFF;
+  box-shadow: 0 1px 2px 0 rgba(16, 24, 40, 0.05);
+  padding: 13px 14px;
+}
+
+.uploadLabel {
+  font-size: 14px;
+  font-weight: 500;
+  color: #344054;
+  margin: 0;
+}
+
+/* --- STACKED PILLS LAYOUT --- */
+
+/* --- STACKED PILLS LAYOUT --- */
+
+.filesStackContainer {
+  position: relative;
+  /* Single row height */
+  height: 50px;
+  width: 100%;
+  margin-top: 10px;
+  margin-bottom: 5px;
+}
+
+.fileCapsule {
+  position: absolute;
+  /* top/left handled inline */
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 3px 8px;
+  background-color: #FFFFFF;
+  border: 1px solid #E2E8F0;
+  border-radius: 50px;
+  /* Pill shape */
+
+  height: 42px;
+
+  /* Width for Fan Stack:
+     Capsules need to fit in the container but stack nicely. 
+     If we used full width, the rightmost items would stick out or be hidden.
+     Let's constrain max-width or calculate it.
+  */
+  width: calc(100% - 176px);
+
+  transform-origin: 50% 100%;
+  transform-origin: center center;
+
+  box-shadow: 0px 1px 3px rgba(0, 0, 0, 0.1);
+
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  cursor: pointer;
+}
+
+/* Hover Effect */
+.fileCapsule:hover {
+  transform: translateY(-2px);
+  border-color: #6366F1;
+  box-shadow: 0px 4px 6px -1px rgba(0, 0, 0, 0.1);
+}
+
+/* --- File Content (Icon + Text) --- */
+.fileContent {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex: 1;
+  overflow: hidden;
+  margin-right: 8px;
+}
+
+.fileIconWrapper {
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+  background: #F1F5F9;
+  padding: 4px;
+  border-radius: 6px;
+}
+
+.fileIcon {
+  width: 14px;
+  height: 14px;
+  object-fit: contain;
+}
+
+.fileName {
+  font-size: 13px;
+  color: #334155;
+  /* Slate-700 */
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  font-weight: 500;
+}
+
+/* --- Remove Button (Inside Capsule) --- */
+.removeButton {
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  padding: 4px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  transition: background-color 0.2s;
+  flex-shrink: 0;
+  margin-left: auto;
+  color: #94A3B8;
+}
+
+.removeButton:hover {
+  background-color: #FEE2E2;
+  /* Red-100 */
+  color: #EF4444;
+  /* Red-500 */
+}
+
+.removeButton img {
+  width: 10px;
+  height: 10px;
+  opacity: 0.8;
+  filter: grayscale(100%);
+  /* Optional if icon is colored */
+}
+
+.removeButton:hover img {
+  filter: none;
+}
+
+/* --- View All Icon (Floating Right) --- */
+.viewAllIcon {
+  position: absolute;
+  right: 0;
+  /* Align with the Front card */
+  bottom: 0px;
+  /* Or center vertically relative to the container? */
+  top: 50%;
+  transform: translateY(-50%);
+
+  width: 32px;
+  height: 32px;
+  background: #FFFFFF;
+  border: 1px solid #E2E8F0;
+  border-radius: 8px;
+  /* Match capsule radius */
+  box-shadow: 0px 1px 2px rgba(0, 0, 0, 0.05);
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  z-index: 200;
+  transition: all 0.2s;
+}
+
+.viewAllIcon:hover {
+  background-color: #F8F9FA;
+  border-color: #CBD5E1;
+}
+
+/* --- Upload Actions --- */
+.uploadActions {
+  display: flex;
+  width: 100%;
+  margin-top: 5px;
+}
+
+.uploadButton,
+.uploadMoreButton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 8px 16px;
+  border-radius: 6px;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  width: 100%;
+  
+}
+
+.uploadButton {
+  background: #ECEAFF;
+
+  border: 1px solid #3425FF;
+  color: #4F46E5;
+}
+
+.uploadMoreButton {
+   background: #ECEAFF;
+
+  border: 1px solid #3425FF;
+  color: #4F46E5;
+}

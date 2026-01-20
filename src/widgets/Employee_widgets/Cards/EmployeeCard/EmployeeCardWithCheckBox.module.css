@@ -1,0 +1,217 @@
+.studentCard {
+  width: 175px;
+  border-radius: 8px !important;
+  border: 1px solid #E2E2E2;
+  padding: 12px 26px;
+  box-shadow: none !important;
+  background: #FFFFFF;
+  transition: border-color 0.2s, background-color 0.2s;
+}
+ 
+.studentCard:hover {
+  border-color: #3425FF;
+}
+ 
+/* Optional selected state */
+/*
+.studentCard.selected {
+  border-color: #3425FF;
+  background: #F0F4FF;
+}
+*/
+ 
+/* -------------------------
+   CARD STRUCTURE9
+-------------------------- */
+.studentCardContainer {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 7px;
+}
+ 
+.studentCardContent {
+  padding: 0 !important;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 10px;
+  width: 100%; /* 🔥 required for ellipsis */
+}
+ 
+/* -------------------------
+   AVATAR
+-------------------------- */
+.studentAvatar {
+  width: 106px !important;
+  height: 106px !important;
+  border-radius: 180px !important;
+}
+ 
+/* -------------------------
+   INFO SECTION
+-------------------------- */
+.studentInfo {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+  width: 100%; /* 🔥 required */
+}
+ 
+.studentId {
+  color: #323232;
+  font-size: 14px;
+  font-weight: 400;
+  margin: 0;
+  max-width: 100%;
+}
+ 
+.studentName {
+  color: #000;
+  font-weight: 700;
+  font-size: 18px;
+  margin: 0;
+  max-width: 100%;
+}
+ 
+.studentFather {
+  color: #323232;
+  font-size: 14px;
+  margin: 0;
+  max-width: 100%;
+}
+ 
+/* -------------------------
+   GLOBAL TEXT ELLIPSIS
+-------------------------- */
+.ellipsis {
+  max-width: 100%;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  min-width: 0; /* 🔥 critical for flex layouts */
+}
+ 
+/* -------------------------
+   DECORATIVE IMAGE
+-------------------------- */
+figure {
+  margin: 0;
+  padding: 0;
+}
+ 
+.studentImageStyle {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+ 
+/* -------------------------
+   CHIPS
+-------------------------- */
+.studentChipContainer {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 6px;
+  padding: 2px 6px !important;
+}
+ 
+/* Level chip */
+.studentCurrentClassBlue {
+  font-size: 12px;
+  font-weight: 500;
+  color: #3425FF;
+  border: 1px solid #3425FF;
+  background-color: #C7C3FF;
+  padding: 2px 6px;
+  border-radius: 4px;
+ 
+  white-space: nowrap;
+  max-width: 70px; /* 🔥 truncate long backend values */
+  overflow: hidden;
+  text-overflow: ellipsis;
+  text-align: center;
+}
+ 
+/* -------------------------
+   STATUS CHIPS
+-------------------------- */
+.statusFullTime {
+  font-size: 12px;
+  font-weight: 500;
+  color: #118D19;
+  border: 1px solid #118D19;
+  background-color: #C0FAB3;
+  padding: 2px 6px;
+  border-radius: 4px;
+ 
+  white-space: nowrap;
+  max-width: 70px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  text-align: center;
+}
+ 
+.statusContract {
+  font-size: 12px;
+  font-weight: 500;
+  color: #8D4F11;
+  border: 1px solid #8D4F11;
+  background-color: #FAE7B3;
+  padding: 2px 6px;
+  border-radius: 4px;
+ 
+  white-space: nowrap;
+  max-width: 70px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  text-align: center;
+}
+ 
+.statusLeft {
+  font-size: 12px;
+  font-weight: 600;
+  color: #8D1111;
+  border: 1px solid #8D1111;
+  background-color: #FAB3B3;
+  padding: 2px 6px;
+  border-radius: 4px;
+ 
+  white-space: nowrap;
+  max-width: 70px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  text-align: center;
+}
+ 
+.statusDefault {
+  font-size: 12px;
+  font-weight: 600;
+  color: #118D19;
+  border: 1px solid #118D19;
+  background-color: #C0FAB3;
+  padding: 2px 6px;
+  border-radius: 4px;
+ 
+  white-space: nowrap;
+  max-width: 70px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  text-align: center;
+}
+ 
+/* -------------------------
+   CHECKBOX OVERLAY
+-------------------------- */
+.checkboxOverlay {
+  position: absolute !important;
+  top: 8px !important;
+  right: 8px !important;
+  z-index: 10 !important;
+  padding: 0 !important;
+}
+ 
+ 

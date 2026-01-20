@@ -1,0 +1,96 @@
+.container {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+  }
+ 
+  .block {
+    /* background: #f7f8ff; */
+    border: 1px solid #ccc;
+    border-radius: 12px;
+    padding: 20px;
+  }
+ 
+  .block_header {
+    font-weight: 600;
+    margin-bottom: 16px;
+  }
+ 
+  .form_grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+  }
+ 
+  /* Photo upload */
+  .photo_block {
+    background: #fff;
+    border: 1px solid #ccc;
+    padding: 20px;
+    border-radius: 12px;
+  }
+
+  .section_header_row {
+  display: flex;
+  align-items: center;
+  gap: 12px;                    /* space between title and divider */
+  margin-bottom: 16px;
+}
+
+.section_title {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 600;
+  color: #1f2937;
+  min-width: 10px;
+}
+ 
+  .preview img {
+    margin-top: 12px;
+    width: 200px;
+    border-radius: 8px;
+  }
+
+  .addFamilyWrapper {
+  text-align: center;
+  margin-top: 28px;
+}
+
+.addFamilyBtn {
+  background: none;
+  color: #4c4cff;
+  border: none;
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 14px;
+}
+
+.uploadWrapper {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-top: 15px;
+  gap: 8px;
+}
+ 
+.uploadLabel {
+  font-size: 12px;
+  color: #82808F;
+}
+ 
+.uploadButton {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 20px;
+  background: #EEF2FF;
+  border: 1px solid #3425FF;
+  border-radius: 8px;
+  color: #3425FF;
+  font-weight: 400;
+  cursor: pointer;
+}
+
+ 
+ 
+ 
