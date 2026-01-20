@@ -1,0 +1,78 @@
+/* Wrapper style only - all table styles are in ApplicationStatusDataTable.module.css */
+.Application_Status_Table_application_status_table {
+  width: 100%;
+}
+
+/* Status badge styles - these can be used by parent components */
+.Application_Status_Table_status_badge {
+  display: inline-block;
+  padding: 0px 16px;
+  font-size: 13px;
+  font-weight: 500;
+  border-radius: 51px;
+}
+
+/* Sold */
+.sold {
+  border: 1px solid #A3800C;
+  background: #FFF1C2;
+  color: #7A6000;
+}
+
+/* Confirmed */
+.confirmed {
+  border: 1px solid #22C55E;
+  background: #F9FFF4;
+  color: #166534;
+}
+
+/* Unsold */
+.unsold {
+  border: 1px solid #A3A3A3;
+  background: #F5F5F5;
+  color: #525252;
+}
+
+/* With PRO */
+.withpro {
+  border: 1px solid #0C1BA3;
+  background: #E0EEFF;
+  color: #0C1BA3;
+}
+
+/* Damaged */
+.damaged {
+  border: 1px solid #C52222;
+  background: #FFECEC;
+  color: #991B1B;
+}
+
+/* Payment Pending */
+.paymentpending {
+  border: 1px solid #EA580C;
+  background: #f3d5b3;
+  color: #9A3412;
+}
+
+/* Fast Sale */
+/* Fast Sold */
+.fastsold {
+  background: linear-gradient(90deg, #E6D1F2 0%, #D6D0F5 100%);
+  /* Lighter background for text readability if needed, or user's exact request */
+  /* User requested text visibility might be poor with dark bg, but following instructions first */
+  background: linear-gradient(90deg, #8317A6 0%, #3213B9 100%);
+  color: #fff;
+  /* Assuming white text for dark gradient */
+
+  border: 1px solid transparent;
+  /* Required for border-image */
+  border-image-source: linear-gradient(0deg, #3ECA72, #3ECA72),
+    linear-gradient(90deg, #8317A6 0%, #3213B9 100%);
+  border-image-slice: 1;
+  /* To simulate border radius with gradient border requires a different approach (background-clip) 
+     but border-image doesn't support radius.
+     Given "Fast Sold", let's try a safe approach for rounded corners if possible,
+     or just follow strict border-image instructions. 
+     The user asked for border: 1px solid; and border-image-source. 
+  */
+}

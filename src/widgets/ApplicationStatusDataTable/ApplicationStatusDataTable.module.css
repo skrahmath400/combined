@@ -1,0 +1,462 @@
+.table_wrapper {
+  border-radius: 6px;
+  /* prevent horizontal scrolling; table will truncate cells instead */
+  overflow-x: hidden;
+  overflow-y: hidden;
+  position: relative;
+  z-index: 1;
+  min-height: 100px;
+  /* Minimum height - table will expand if more data */
+  display: flex;
+  flex-direction: column;
+}
+
+/* Table base */
+.table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  border-radius: 7px;
+  border: 1px solid #E6E4F0;
+  min-height: 100px;
+  display: table;
+  /* Ensure table display */
+}
+
+/* Header */
+
+.empty_head_column {
+  border-bottom: 2px solid #dee2e6;
+}
+
+
+.table_header {
+  padding: 12px 16px;
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: uppercase;
+  color: #84919A;
+  border-bottom: 2px solid #E6E4F0;
+  text-align: left;
+  vertical-align: middle;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.table_header_empty {
+  padding: 4px 8px;
+  border-bottom: 2px solid #E6E4F0;
+}
+
+/* Body */
+
+.table_body td {
+  border-left: none;
+  border-right: none;
+  border-bottom: 1px solid #e5e7eb;
+  color: #252C32;
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 24px;
+  /* text-align: left; */
+  vertical-align: middle;
+  padding: 7px 16px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  /* Default (mobile/small screens): truncate after ~8-10 characters */
+  max-width: 8ch;
+}
+
+.table_cell {
+  border-left: none;
+  border-right: none;
+  border-bottom: 1px solid #e5e7eb;
+  color: #252C32;
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 24px;
+  vertical-align: middle;
+  padding: 7px 16px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  /* Default (mobile/small screens): truncate after ~8-10 characters */
+  max-width: 8ch;
+}
+
+/* Exceptions: Application No (2), Date (7), Status (8) - do not truncate; give them enough space */
+.table tbody tr td:nth-child(2),
+.table tbody tr td:nth-child(7),
+.table tbody tr td:nth-child(8) {
+  max-width: none;
+  white-space: nowrap;
+  overflow: visible;
+  text-overflow: clip;
+}
+
+.table thead tr th:nth-child(2),
+.table thead tr th:nth-child(7),
+.table thead tr th:nth-child(8) {
+  max-width: none;
+  white-space: nowrap;
+  overflow: visible;
+}
+
+/* Exempt the actions column (empty header) from truncation */
+.table thead tr th.table_header_empty,
+.table thead tr th:last-child {
+  max-width: none;
+  white-space: nowrap;
+  overflow: visible;
+}
+
+/* Exempt the actions cell (last cell) from truncation so buttons are intact */
+.table tbody tr td:last-child {
+  max-width: none;
+  white-space: nowrap;
+  overflow: visible;
+  text-overflow: clip;
+}
+
+/* Medium screens: between 769px and 1365px */
+@media (min-width: 769px) and (max-width: 1365px) {
+
+  .table_cell,
+  .table_body td {
+    max-width: 12ch;
+    /* show ~12 characters */
+  }
+}
+
+/* Large screens: 1366px and up */
+@media (min-width: 1366px) {
+
+  .table_cell,
+  .table_body td {
+    max-width: 16ch;
+    /* show ~16 characters */
+  }
+}
+
+.table th:first-child,
+.table td:first-child {
+  border-right: 1px solid #dee2e6;
+}
+
+/* .table td:first-child {
+ 
+  /* display: flex;
+  justify-content: center;
+} */
+
+/* Striped rows */
+table tbody tr:nth-child(odd) {
+  background: #FCFCFC !important;
+  /* white for odd rows */
+}
+
+
+.checkbox_cell {
+  width: 40px;
+  text-align: center;
+  /* align-items: center; */
+  vertical-align: middle;
+  border-bottom: 1px solid #e5e7eb;
+  position: relative;
+  z-index: 1;
+}
+
+.checkbox_header {
+  border-top-left-radius: 6px;
+}
+
+/* .table-cell {
+  padding: 6px 8px;
+  font-size: 14px;
+  text-align: center;
+  border-bottom: 1px solid #e5e7eb;
+} */
+
+/* ✅ Custom Checkbox */
+.custom_checkbox {
+  appearance: none;
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  width: 16px;
+  height: 16px;
+  border: 1.5px solid #E6E4F0;
+  border-radius: 3px;
+  cursor: pointer;
+  display: inline-block;
+  position: relative;
+  background-color: white;
+  transition: all 0.2s ease-in-out;
+  vertical-align: middle;
+  pointer-events: auto;
+  z-index: 10;
+}
+
+.custom_checkbox:checked {
+  background-color: #3425FF;
+  border-color: #3425FF;
+}
+
+.custom_checkbox:checked::after {
+  content: "✓";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  color: #ffffff;
+  font-size: 12px;
+  font-weight: bold;
+  line-height: 1;
+}
+
+.custom_checkbox:indeterminate {
+  background-color: #3425FF;
+  border-color: #3425FF;
+}
+
+.custom_checkbox:indeterminate::after {
+  content: "−";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  color: #ffffff;
+  font-size: 14px;
+  font-weight: bold;
+  line-height: 1;
+}
+
+/* Update button */
+.update_btn {
+  padding: 5px;
+  border-radius: 30px;
+  border: 1px solid #D8D8D8;
+  background: #E2E2E2;
+  cursor: pointer;
+  color: #252C32;
+  font-size: 12px;
+  font-weight: 400;
+  white-space: nowrap;
+  width: 80px;
+}
+
+.update_btn:disabled {
+  background: #F5F5F5;
+  color: #999;
+}
+
+/* Status Badge Styles */
+.Application_Status_Table_status_badge {
+  display: inline-block;
+  padding: 0px 16px;
+  font-size: 13px;
+  font-weight: 400;
+  border-radius: 51px;
+}
+
+/* Sold */
+.sold {
+  border: 1px solid #A3800C;
+  background: #FFF1C2;
+  color: #7A6000;
+}
+
+/* Confirmed */
+/* Fast Sold */
+/* Fast Sold */
+.fastsold {
+  /* Gradient Border with Radius Trick */
+  border: 1.5px solid transparent;
+  border-radius: 50px;
+
+  /* Inner Background: Very light purple gradient */
+  /* Outer Background: Dark purple gradient (becomes the border) */
+  background-image: linear-gradient(90deg, #F9F5FD 0%, #F2F0FD 100%),
+    linear-gradient(90deg, #8317A6 0%, #3213B9 100%);
+
+  background-origin: border-box;
+  background-clip: padding-box, border-box;
+
+  /* Text Color - Solid dark purple from the gradient start/end */
+  color: #8317A6;
+  font-weight: 500;
+
+  /* Ensure it has enough padding to look like a pill */
+  padding: 0px 16px;
+}
+
+/* With PRO */
+.withpro {
+  border: 1px solid #0C1BA3;
+  background: #E0EEFF;
+  color: #0C1BA3;
+}
+
+/* Damaged */
+.damaged {
+  border: 1px solid #C52222;
+  background: #FFECEC;
+  color: #991B1B;
+}
+
+
+/* Fast Sold */
+.confirmed {
+  border: 1px solid rgba(62, 202, 114, 1);
+  background: rgba(249, 255, 244, 1);
+  color: rgba(62, 202, 114, 1);
+}
+
+/* Unavailable */
+.unavailable {
+  border: 1px solid #434141;
+  background: #c0bfbf;
+  color: #434141;
+}
+
+/* Payment Pending  */
+.paymentpending {
+  border: 1px solid #23819B;
+  background: #D8FBFF;
+  color: #23819B;
+}
+
+
+/* Pagination */
+.pagination_content {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 8px 0px;
+  color: #57606A;
+  font-size: 12px;
+}
+
+/* .pagination_content_left {
+  font-family: "Segoe UI Variable";
+} */
+
+.pagination_highlight {
+  font-weight: 600;
+}
+
+.pagination_content_right {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.pagination_info {
+  margin-right: 12px;
+}
+
+.pagination_buttons {
+  display: flex;
+}
+
+.prevButton,
+.nextButton {
+
+  padding: 6px 17px;
+  border: 1px solid #1B1F2426;
+  background-color: #3425FF;
+  color: #F6F8F9;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.prevButton {
+  border-radius: 6px 0px 0px 6px;
+}
+
+.nextButton {
+  border-radius: 0px 6px 6px 0px;
+}
+
+.prevButtonDisabled,
+.nextButtonDisabled {
+  opacity: 0.5;
+  pointer-events: none;
+  color: #3425FF;
+  background-color: #F6F8FA;
+}
+
+button.prev_button,
+button.next_button {
+  padding: 4px 12px;
+  border: 1px solid #dee2e6;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+button.prev_button {
+  border-right: none;
+  border-top-left-radius: 6px;
+  border-bottom-left-radius: 6px;
+}
+
+button.next_button {
+  border-top-right-radius: 6px;
+  border-bottom-right-radius: 6px;
+}
+
+button.disabled {
+  background-color: #e2e2e2;
+  color: #888;
+  cursor: not-allowed;
+}
+
+.modal {
+  position: relative;
+}
+
+.modal {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 819px;
+  border-radius: 27px;
+  background: #FFF;
+  padding: 40px;
+}
+
+.modal_top {
+  display: flex;
+  justify-content: space-between;
+  padding: 9px 0px;
+  border-bottom: 1px solid #DEDEDE;
+}
+
+.modal_top_left {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+
+}
+
+.xicon {
+  cursor: pointer;
+}
+
+.modal_heading {
+  color: #393939;
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.modal_sub {
+  color: #575757;
+  font-size: 12px;
+  font-weight: 400;
+}
+
+.modal_form {
+  padding-top: 25px;
+}

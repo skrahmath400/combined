@@ -1,6 +1,6 @@
 import React from "react";
 import { Routes, Route, useNavigate, useParams, Outlet, Navigate, useLocation } from "react-router-dom";
-import { useAuth } from "../../../useAuth"; 
+import { useAuth } from "../../../useAuth";
 
 // --- 🧩 Components ---
 import EmployeeOnboardingHeader from "../../../components/Employee_components/EmployeeModuleHeaderComponent/EmployeeOnboardingHeader";
@@ -18,7 +18,7 @@ import Styles from "./EmployeeModuleConatiner.module.css";
 
 const useIsSchoolDO = (role) => {
   const { user } = useAuth();
-  
+
   if (role !== "DO") return false;
 
   // ⚠️ LOGIC: Check your backend User Object for 'SCHOOL' identifier
@@ -38,13 +38,13 @@ const EmployeeDetailLayout = ({ role }) => {
 
   const isSkillTest = location.pathname.includes("skill-test");
   const isChecklist = location.pathname.includes("checklist");
-  const isAddSalaryPage = location.pathname.endsWith("/salary"); 
+  const isAddSalaryPage = location.pathname.endsWith("/salary");
 
   const isOnboarding = location.pathname.includes("onboarding") && !isAddSalaryPage && !isChecklist;
 
   const getStep = () => {
     if (isSkillTest) return 0;
-    if (isOnboarding) return 1; 
+    if (isOnboarding) return 1;
     if (isAddSalaryPage) return 2;
     if (isChecklist) return role === "DO" ? 3 : 2;
     return 0;
@@ -53,11 +53,11 @@ const EmployeeDetailLayout = ({ role }) => {
   const getSubHeading = () => {
     if (isSkillTest) return "Skill Test Approval";
     if (isAddSalaryPage) {
-        // Show "Preview" for School DO or CO, "Add" for College DO
-        return (isSchoolDO || role === "CO") ? "Salary Details Preview" : "Add Salary Details";
+      // Show "Preview" for School DO or CO, "Add" for College DO
+      return (isSchoolDO || role === "CO") ? "Salary Details Preview" : "Add Salary Details";
     }
     if (isChecklist) return "CheckList";
-    return "Employee Preview"; 
+    return "Employee Preview";
   };
 
   const getBaseScopeUrl = () => {
@@ -80,8 +80,8 @@ const EmployeeDetailLayout = ({ role }) => {
     <div className={Styles.widthpp}>
       <div className={Styles.moduleWrapper}>
         {isSkillTest ? (
-          <SkillTestApprovalHeader 
-             onBack={() => navigate(`${getBaseScopeUrl()}/skillTest`)} 
+          <SkillTestApprovalHeader
+            onBack={() => navigate(`${getBaseScopeUrl()}/skillTest`)}
           />
         ) : (
           <EmployeeOnboardingHeader
@@ -128,10 +128,10 @@ const EmployeeModuleContainer = ({ role }) => {
       return;
     }
     if (status === "incompleted" || status === "incomplete") {
-        navigate(`/scopes/employee/${rolePrefix}-new-employee-onboarding/basic-info`, { 
-            state: { tempId: empId, isEditMode: true } 
-        });
-        return;
+      navigate(`/scopes/employee/${rolePrefix}-new-employee-onboarding/basic-info`, {
+        state: { tempId: empId, isEditMode: true }
+      });
+      return;
     }
     // Default flow
     navigate(`${basePath}/${empId}/onboarding/working-info`);
@@ -141,38 +141,38 @@ const EmployeeModuleContainer = ({ role }) => {
     <Routes>
       <Route path="/" element={<Navigate to="onboarding" replace />} />
 
-      <Route 
-        path="onboarding" 
-        element={<div className={Styles.widthpptable}><OnBoardingStatusLayout role={role} onEmployeeSelect={handleEmployeeSelect} /></div>} 
+      <Route
+        path="onboarding"
+        element={<div className={Styles.widthpptable}><OnBoardingStatusLayout role={role} onEmployeeSelect={handleEmployeeSelect} /></div>}
       />
-      <Route 
-        path="skillTest" 
-        element={<div className={Styles.widthpptable}><OnBoardingStatusLayout role={role} onEmployeeSelect={handleEmployeeSelect} /></div>} 
+      <Route
+        path="skillTest"
+        element={<div className={Styles.widthpptable}><OnBoardingStatusLayout role={role} onEmployeeSelect={handleEmployeeSelect} /></div>}
       />
 
       <Route path=":employeeId" element={<EmployeeDetailLayout role={role} />}>
         <Route index element={<Navigate to="onboarding/working-info" replace />} />
 
         {/* 1. Salary Route (Conditional Wrapper) */}
-        <Route 
-          path="onboarding/salary" 
-          element={<WrapperSalary role={role} />} 
+        <Route
+          path="onboarding/salary"
+          element={<WrapperSalary role={role} />}
         />
 
         {/* 2. Checklist Route */}
-        <Route 
-          path="onboarding/checklist" 
-          element={<EmployeeChecklist role={role} onBack={() => navigate(-1)}/>} 
+        <Route
+          path="onboarding/checklist"
+          element={<EmployeeChecklist role={role} onBack={() => navigate(-1)} />}
         />
 
-        <Route 
-          path="onboarding/:stepId" 
-          element={<WrapperOnboarding role={role} />} 
+        <Route
+          path="onboarding/:stepId"
+          element={<WrapperOnboarding role={role} />}
         />
 
-        <Route 
-           path="skill-test" 
-           element={<SkillTestView />} 
+        <Route
+          path="skill-test"
+          element={<SkillTestView />}
         />
       </Route>
     </Routes>
@@ -204,7 +204,7 @@ const WrapperSalary = ({ role }) => {
   if (showReadOnlyView) {
     return (
       <SalaryDetailsView
-        onNext={() => navigate("../onboarding/checklist")} 
+        onNext={() => navigate("../onboarding/checklist")}
         onBack={() => navigate("../onboarding/working-info")}
       />
     );
@@ -214,11 +214,11 @@ const WrapperSalary = ({ role }) => {
   return (
     <AddSalaryDetails
       role={role}
-      onBack={() => navigate("../onboarding/account-info")} 
+      onBack={() => navigate("../onboarding/account-info")}
       onSubmitComplete={(salaryData) => {
-          // Pass salary data to Checklist (for College DO API call)
-          navigate("../onboarding/checklist", { state: { salaryData } });
-      }}    
+        // Pass salary data to Checklist (for College DO API call)
+        navigate("../onboarding/checklist", { state: { salaryData } });
+      }}
     />
   );
 };
